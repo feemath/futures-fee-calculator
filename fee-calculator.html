@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Futures Fee Calculator — How Much Are You Overpaying?</title>
+<style>
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#0f1115;color:#e8eaed}
+  .wrap{max-width:720px;margin:0 auto;padding:24px 16px 48px}
+  h1{font-size:26px;line-height:1.25}
+  .sub{color:#9aa3ad}
+  label{display:block;margin:18px 0 6px;font-size:14px;color:#c6ccd4}
+  input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #2a2f38;background:#171a20;color:#fff;font-size:16px;box-sizing:border-box}
+  .card{background:#171a20;border:1px solid #2a2f38;border-radius:14px;padding:18px;margin-top:20px}
+  .row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #232833}
+  .row:last-child{border-bottom:none}
+  .big{font-size:22px;font-weight:700;color:#7ee2a8}
+  a.btn{display:block;text-align:center;margin-top:12px;padding:13px;border-radius:10px;background:#f0b90b;color:#111;font-weight:700;text-decoration:none}
+  a.btn.alt{background:#232833;color:#fff}
+  .note{font-size:13px;color:#9aa3ad;margin-top:16px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Futures Fee Calculator</h1>
+  <p class="sub">Standard tier on OKX / Binance / Gate is maker 0.02%, taker 0.05%. The difference is your habits — and whether a rebate was bound at signup.</p>
+
+  <label>Monthly trading volume (USDT, open + close combined)</label>
+  <input id="vol" type="number" value="500000" min="0" step="10000">
+
+  <label>How do you usually trade?</label>
+  <select id="style">
+    <option value="0.0005">Mostly market orders (taker 0.05%)</option>
+    <option value="0.00035">Half maker / half taker (avg 0.035%)</option>
+    <option value="0.0002">Mostly limit orders (maker 0.02%)</option>
+  </select>
+
+  <label>Fee rebate bound at signup (%)</label>
+  <input id="rebate" type="number" value="20" min="0" max="90" step="1">
+
+  <div class="card">
+    <div class="row"><span>Fees per month, no rebate</span><b id="fee">–</b></div>
+    <div class="row"><span>Rebate back per month</span><b id="back">–</b></div>
+    <div class="row"><span>You actually pay</span><b id="net">–</b></div>
+    <div class="row"><span>Saved per year vs no rebate</span><span class="big" id="year">–</span></div>
+  </div>
+
+  <p class="sub" style="margin-top:22px">Open with the rebate bound at signup (it cannot be added later on most exchanges):</p>
+  <a class="btn" href="https://www.tapsdmsenhr.com/join/TQKUE4AA" rel="nofollow sponsored">OKX — open with rebate</a>
+  <a class="btn alt" href="https://www.bsmkweb.net/register?ref=FKTY4D0B" rel="nofollow sponsored">Binance — open with rebate</a>
+  <a class="btn alt" href="https://www.gatesites.cc/share/ASFBYHNA" rel="nofollow sponsored">Gate — open with rebate</a>
+  <a class="btn alt" href="https://www.bybitglobal.com/invite?ref=Y7OJQGD" rel="nofollow sponsored">Bybit — open with rebate</a>
+  <a class="btn alt" href="https://www.cwexb.com/zh_TW/register?r=facai668" rel="nofollow sponsored">CoinW — 60% fee rebate</a>
+  <a class="btn alt" href="https://urlecg.com/MM123" rel="nofollow sponsored">Yibi — 80% fee rebate</a>
+
+  <p class="note">Disclosure: these are referral links. If you sign up through them, the channel may earn a commission from the exchange at no extra cost to you, and part of the fee is rebated to your account according to the exchange's terms. Fee rates shown are standard-tier public rates and can change; check the exchange fee page for your tier and region. Futures trading is risky; saving on fees does not guarantee profit.</p>
+</div>
+<script>
+  const fmt = n => n.toLocaleString('en-US',{maximumFractionDigits:0}) + ' USDT';
+  function calc(){
+    const vol = Math.max(0, parseFloat(document.getElementById('vol').value)||0);
+    const rate = parseFloat(document.getElementById('style').value);
+    const rebate = Math.min(90, Math.max(0, parseFloat(document.getElementById('rebate').value)||0))/100;
+    const fee = vol*rate, back = fee*rebate;
+    document.getElementById('fee').textContent = fmt(fee);
+    document.getElementById('back').textContent = fmt(back);
+    document.getElementById('net').textContent = fmt(fee-back);
+    document.getElementById('year').textContent = fmt(back*12);
+  }
+  document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',calc));
+  calc();
+</script>
+</body>
+</html>
