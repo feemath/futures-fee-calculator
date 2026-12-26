@@ -1,0 +1,7 @@
+exchange,market,maker_fee_pct,taker_fee_pct,notes
+OKX,USDT perpetual,0.02,0.05,standard tier public rates
+Binance,USDT perpetual,0.02,0.05,standard tier public rates
+Gate,USDT perpetual,0.02,0.05,standard tier public rates - verify on fee page
+Bybit,USDT perpetual,0.02,0.055,standard tier public rates - verify on fee page
+OKX,spot,0.08,0.10,standard tier public rates
+Binance,spot,0.10,0.10,standard tier public rates
